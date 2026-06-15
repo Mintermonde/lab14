@@ -1,0 +1,30 @@
+<Window x:Class="CircleGame.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{Binding WindowTitle}" Height="600" Width="900"
+        WindowStartupLocation="CenterScreen"
+        Loaded="Window_Loaded" SizeChanged="Window_SizeChanged">
+  <Grid>
+    <Canvas x:Name="GameCanvas" Background="#FFF0F0F0">
+      <Canvas.ContextMenu>
+        <ContextMenu>
+          <MenuItem Header="Старт" Command="{Binding StartCommand}"/>
+          <MenuItem Header="Стоп" Command="{Binding StopCommand}"/>
+        </ContextMenu>
+      </Canvas.ContextMenu>
+
+      <Ellipse x:Name="GameEllipse"
+               Width="{Binding Diameter}"
+               Height="{Binding Diameter}"
+               Canvas.Left="{Binding EllipseLeft}"
+               Canvas.Top="{Binding EllipseTop}"
+               Fill="Red"
+               Visibility="{Binding CircleVisibility}"
+               MouseLeftButtonDown="Ellipse_MouseLeftButtonDown"/>
+    </Canvas>
+
+    <TextBlock Text="{Binding Score, StringFormat='Score: {0}'}"
+               HorizontalAlignment="Left" VerticalAlignment="Top"
+               Margin="15" FontSize="22" FontWeight="Bold" Foreground="DarkBlue"/>
+  </Grid>
+</Window>

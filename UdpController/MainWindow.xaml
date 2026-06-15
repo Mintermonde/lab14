@@ -1,0 +1,17 @@
+<Window x:Class="UdpController.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="UDP Controller" Height="180" Width="350"
+        WindowStartupLocation="CenterScreen">
+  <StackPanel Margin="15">
+    <TextBlock Text="{Binding DelayValue, StringFormat='Delay: {0} ms'}"
+               FontSize="16" FontWeight="Bold" Margin="0,0,0,5"/>
+    <Slider Minimum="100" Maximum="1000" TickFrequency="10"
+            IsSnapToTickEnabled="True"
+            Value="{Binding DelayValue}"/>
+    <TextBlock Text="Drag slider and click Send to update game delay"
+               Foreground="Gray" FontSize="11" Margin="0,5"/>
+    <Button Content="Отправить" Command="{Binding SendCommand}"
+            Padding="8,4" Margin="0,10,0,0"/>
+  </StackPanel>
+</Window>
